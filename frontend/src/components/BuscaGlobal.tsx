@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { ArrowRight, MagnifyingGlass, User } from "@phosphor-icons/react";
 import type { Cliente, Produto } from "../types";
 import { listarProdutos } from "../services/produtos";
 import { listarClientes } from "../services/clientes";
@@ -201,16 +202,13 @@ export default function BuscaGlobal({
         onClick={(e) => e.stopPropagation()}
       >
         <div className="busca-global-campo">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <circle cx="11" cy="11" r="7" />
-            <path d="m21 21-4.3-4.3" />
-          </svg>
+          <MagnifyingGlass size={18} weight="bold" aria-hidden="true" />
           <input
             ref={inputRef}
             value={termo}
             onChange={(e) => setTermo(e.target.value)}
             onKeyDown={onKeyDown}
-            placeholder="Buscar produtos, clientes ou páginas..."
+            placeholder="Buscar produtos, clientes ou páginas…"
             aria-label="Buscar"
           />
           <kbd>Esc</kbd>
@@ -248,14 +246,9 @@ export default function BuscaGlobal({
                             {iniciais(item.rotulo)}
                           </span>
                         ) : item.tipo === "cliente" ? (
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <circle cx="12" cy="8" r="3.5" />
-                            <path d="M5 20a7 7 0 0 1 14 0" />
-                          </svg>
+                          <User size={16} weight="duotone" aria-hidden="true" />
                         ) : (
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M9 6l6 6-6 6" />
-                          </svg>
+                          <ArrowRight size={15} weight="bold" aria-hidden="true" />
                         )}
                       </span>
                       <span className="bg-texto">
@@ -273,6 +266,11 @@ export default function BuscaGlobal({
               </div>
             ))
           )}
+        </div>
+
+        <div className="busca-rodape" aria-hidden="true">
+          <span>↑↓ navegar · ↵ abrir</span>
+          <span>Ctrl K para alternar</span>
         </div>
       </div>
     </div>

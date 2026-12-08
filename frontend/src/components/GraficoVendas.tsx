@@ -16,8 +16,8 @@ interface Props {
   dados: VendaDia[];
 }
 
-const COR_FATURAMENTO = "#2f6bff"; // --azul
-const COR_LUCRO = "#12a150"; // --verde
+const COR_FATURAMENTO = "var(--azul)";
+const COR_LUCRO = "var(--verde)";
 
 function brl(valor: number): string {
   return (valor || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -99,18 +99,18 @@ export default function GraficoVendas({ dados }: Props) {
             </linearGradient>
           </defs>
 
-          <CartesianGrid strokeDasharray="3 4" stroke="#e7eaf0" vertical={false} />
+          <CartesianGrid strokeDasharray="3 4" stroke="var(--border)" vertical={false} />
           <XAxis
             dataKey="rotulo"
             interval={intervalo}
-            tick={{ fontSize: 12, fill: "#6b7684" }}
+            tick={{ fontSize: 12, fill: "var(--text-subtle)" }}
             tickLine={false}
-            axisLine={{ stroke: "#e7eaf0" }}
+            axisLine={{ stroke: "var(--border)" }}
             minTickGap={8}
           />
           <YAxis
             tickFormatter={brlEixo}
-            tick={{ fontSize: 12, fill: "#6b7684" }}
+            tick={{ fontSize: 12, fill: "var(--text-subtle)" }}
             tickLine={false}
             axisLine={false}
             width={72}

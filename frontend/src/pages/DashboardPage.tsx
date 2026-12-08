@@ -1,5 +1,17 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
+import {
+  CaretRight,
+  CurrencyDollar,
+  Package,
+  Receipt,
+  ShoppingBag,
+  SquaresFour,
+  TrendDown,
+  TrendUp,
+  UserMinus,
+  Wallet,
+} from "@phosphor-icons/react";
 import type {
   MaisVendidos,
   ResumoEstoque,
@@ -62,7 +74,12 @@ function Delta({ atual, anterior }: { atual: number; anterior: number }) {
   const subiu = pct >= 0;
   return (
     <span className={`kpi-delta ${subiu ? "sobe" : "cai"}`}>
-      {subiu ? "▲" : "▼"} {Math.abs(pct).toFixed(0)}%
+      {subiu ? (
+        <TrendUp size={12} weight="bold" aria-hidden="true" />
+      ) : (
+        <TrendDown size={12} weight="bold" aria-hidden="true" />
+      )}
+      {Math.abs(pct).toFixed(0)}%
     </span>
   );
 }
@@ -125,7 +142,7 @@ export default function DashboardPage() {
     if (est.qtd_estoque_baixo > 0) {
       lista.push({
         chave: "estoque",
-        tom: est.itens_estoque_baixo.some((i) => i.estoque <= 0)
+        tom: est.itens_estoque_baixo?.some((i) => i.estoque <= 0)
           ? "perigo"
           : "aviso",
         titulo: `${est.qtd_estoque_baixo} ${
@@ -133,13 +150,7 @@ export default function DashboardPage() {
         } de reposição`,
         sub: "Repor estoque",
         para: "/movimentacoes",
-        icone: (
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M12 2 3 7v10l9 5 9-5V7z" />
-            <path d="M3 7l9 5 9-5" />
-            <path d="M12 12v10" />
-          </svg>
-        ),
+        icone: <Package size={18} weight="duotone" aria-hidden="true" />,
       });
     }
 
@@ -159,13 +170,7 @@ export default function DashboardPage() {
             contas.length === 1 ? "cliente devendo" : "clientes devendo"
           }`,
           para: "/contas-a-receber",
-          icone: (
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <rect x="2" y="5" width="20" height="14" rx="2" />
-              <path d="M2 10h20" />
-              <path d="M6 15h4" />
-            </svg>
-          ),
+          icone: <Wallet size={18} weight="duotone" aria-hidden="true" />,
         });
       }
 
@@ -180,14 +185,7 @@ export default function DashboardPage() {
           // Leva a janela no link: sem isso o relatório abre no padrão dele
           // (60 dias) e mostra um número diferente do que o alerta prometeu.
           para: `/relatorios/clientes-inativos?dias=${DIAS_INATIVO}`,
-          icone: (
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <circle cx="9" cy="8" r="3.5" />
-              <path d="M2.5 20a6.5 6.5 0 0 1 11 0" />
-              <circle cx="18" cy="16" r="4.5" />
-              <path d="M18 14v2l1.3 1" />
-            </svg>
-          ),
+          icone: <UserMinus size={18} weight="duotone" aria-hidden="true" />,
         });
       }
     } catch {
@@ -206,12 +204,7 @@ export default function DashboardPage() {
       <div className="page-header">
         <div className="page-title">
           <span className="title-icon">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <rect x="3" y="3" width="7" height="9" rx="1.5" />
-              <rect x="14" y="3" width="7" height="5" rx="1.5" />
-              <rect x="14" y="12" width="7" height="9" rx="1.5" />
-              <rect x="3" y="16" width="7" height="5" rx="1.5" />
-            </svg>
+            <SquaresFour size={20} weight="duotone" aria-hidden="true" />
           </span>
           <h1>Início</h1>
         </div>
@@ -243,9 +236,7 @@ export default function DashboardPage() {
                 <span className="alerta-titulo">{a.titulo}</span>
                 <span className="alerta-sub">{a.sub}</span>
               </span>
-              <svg className="alerta-seta" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M9 6l6 6-6 6" />
-              </svg>
+              <CaretRight size={16} weight="bold" className="alerta-seta" aria-hidden="true" />
             </Link>
           ))}
         </div>
@@ -264,14 +255,24 @@ export default function DashboardPage() {
       ) : (
       <div className="kpis">
         <div className="kpi">
-          <span className="kpi-label">Faturamento</span>
+          <div className="kpi-topo">
+            <span className="kpi-label">Faturamento</span>
+            <span className="kpi-icone azul">
+              <CurrencyDollar size={16} weight="duotone" aria-hidden="true" />
+            </span>
+          </div>
           <span className="kpi-valor">{brl(resumo?.faturamento ?? 0)}</span>
           {anterior && (
             <Delta atual={num(resumo?.faturamento)} anterior={anterior.faturamento} />
           )}
         </div>
         <div className="kpi">
-          <span className="kpi-label">Lucro</span>
+          <div className="kpi-topo">
+            <span className="kpi-label">Lucro</span>
+            <span className="kpi-icone verde">
+              <TrendUp size={16} weight="duotone" aria-hidden="true" />
+            </span>
+          </div>
           <span className="kpi-valor verde">{brl(resumo?.lucro ?? 0)}</span>
           <span className="kpi-sub">
             margem {resumo?.margem_percentual ?? "0"}%
@@ -281,14 +282,24 @@ export default function DashboardPage() {
           </span>
         </div>
         <div className="kpi">
-          <span className="kpi-label">Vendas</span>
+          <div className="kpi-topo">
+            <span className="kpi-label">Vendas</span>
+            <span className="kpi-icone azul">
+              <ShoppingBag size={16} weight="duotone" aria-hidden="true" />
+            </span>
+          </div>
           <span className="kpi-valor">{resumo?.num_vendas ?? 0}</span>
           {anterior && (
             <Delta atual={resumo?.num_vendas ?? 0} anterior={anterior.num_vendas} />
           )}
         </div>
         <div className="kpi">
-          <span className="kpi-label">Ticket médio</span>
+          <div className="kpi-topo">
+            <span className="kpi-label">Ticket médio</span>
+            <span className="kpi-icone">
+              <Receipt size={16} weight="duotone" aria-hidden="true" />
+            </span>
+          </div>
           <span className="kpi-valor">{brl(resumo?.ticket_medio ?? 0)}</span>
           {anterior && (
             <Delta atual={num(resumo?.ticket_medio)} anterior={anterior.ticket_medio} />
@@ -306,7 +317,7 @@ export default function DashboardPage() {
         {carregando ? (
           <Skeleton altura="240px" radius="12px" />
         ) : (
-          <GraficoVendas dados={porDia} />
+          <GraficoVendas dados={Array.isArray(porDia) ? porDia : []} />
         )}
       </div>
 
@@ -314,7 +325,7 @@ export default function DashboardPage() {
       <div className="grid-cards">
         <div className="card">
           <h2>Mais vendidos (quantidade)</h2>
-          {!maisVendidos || maisVendidos.por_quantidade.length === 0 ? (
+          {!maisVendidos?.por_quantidade?.length ? (
             <p className="vazio">Sem vendas no período.</p>
           ) : (
             <table className="tabela">
@@ -340,7 +351,7 @@ export default function DashboardPage() {
 
         <div className="card">
           <h2>Mais lucrativos</h2>
-          {!maisVendidos || maisVendidos.por_lucro.length === 0 ? (
+          {!maisVendidos?.por_lucro?.length ? (
             <p className="vazio">Sem vendas no período.</p>
           ) : (
             <table className="tabela">
@@ -389,7 +400,7 @@ export default function DashboardPage() {
           </div>
         </div>
 
-        {estoque && estoque.itens_estoque_baixo.length > 0 && (
+        {!!estoque?.itens_estoque_baixo?.length && (
           <>
             <h3>Produtos para repor</h3>
             <table className="tabela">

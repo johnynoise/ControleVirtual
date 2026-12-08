@@ -1,5 +1,6 @@
 import { useMemo, useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
+import { LockSimple, PencilSimple, ShoppingCart, X } from "@phosphor-icons/react";
 import type {
   Categoria,
   Cliente,
@@ -268,8 +269,10 @@ export default function VendasPage() {
 
   // Só mostra abas de categorias que de fato têm produtos no catálogo.
   const categoriasComProdutos = useMemo(() => {
-    const ids = new Set(produtos.map((p) => p.categoria_id));
-    return categorias.filter((c) => ids.has(c.id));
+    const lista = Array.isArray(produtos) ? produtos : [];
+    const cats = Array.isArray(categorias) ? categorias : [];
+    const ids = new Set(lista.map((p) => p.categoria_id));
+    return cats.filter((c) => ids.has(c.id));
   }, [categorias, produtos]);
 
   const produtosFiltrados = useMemo(() => {
@@ -873,11 +876,7 @@ export default function VendasPage() {
 
           {carrinho.length === 0 ? (
             <div className="pdv-carrinho-vazio">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                <circle cx="9" cy="20" r="1.5" />
-                <circle cx="18" cy="20" r="1.5" />
-                <path d="M2 3h3l2.4 12.2a1.5 1.5 0 0 0 1.5 1.2h8.2a1.5 1.5 0 0 0 1.5-1.2L22 7H6" />
-              </svg>
+              <ShoppingCart size={40} weight="duotone" aria-hidden="true" />
               <p>Nenhum item ainda.</p>
               <span>Selecione produtos ao lado para começar.</span>
             </div>
@@ -894,10 +893,9 @@ export default function VendasPage() {
                         className="pdv-item-remover"
                         onClick={() => removerDoCarrinho(i.produto_id)}
                         title="Remover"
+                        aria-label={`Remover ${i.produto_nome}`}
                       >
-                        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                          <path d="M18 6 6 18M6 6l12 12" />
-                        </svg>
+                        <X size={15} weight="bold" aria-hidden="true" />
                       </button>
                     </div>
                     <div className="pdv-item-preco-linha">
@@ -944,15 +942,9 @@ export default function VendasPage() {
                         }
                       >
                         {precosAbertos.includes(i.produto_id) ? (
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <rect x="4" y="11" width="16" height="10" rx="2" />
-                            <path d="M8 11V7a4 4 0 0 1 8 0v4" />
-                          </svg>
+                          <LockSimple size={15} weight="bold" aria-hidden="true" />
                         ) : (
-                          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M12 20h9" />
-                            <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z" />
-                          </svg>
+                          <PencilSimple size={15} weight="bold" aria-hidden="true" />
                         )}
                       </button>
                     </div>

@@ -1,4 +1,5 @@
 import { useMemo } from "react";
+import { CaretLeft, CaretRight } from "@phosphor-icons/react";
 
 // Controle de paginação reutilizável: setas de anterior/próxima e números
 // de página, com reticências quando há muitas páginas.
@@ -36,9 +37,7 @@ export default function Paginacao({
         disabled={pagina === 1}
         aria-label="Página anterior"
       >
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-          <path d="m15 18-6-6 6-6" />
-        </svg>
+        <CaretLeft size={15} weight="bold" aria-hidden="true" />
       </button>
       {paginas.map((p, idx) =>
         p === "..." ? (
@@ -63,9 +62,7 @@ export default function Paginacao({
         disabled={pagina === totalPaginas}
         aria-label="Próxima página"
       >
-        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-          <path d="m9 18 6-6-6-6" />
-        </svg>
+        <CaretRight size={15} weight="bold" aria-hidden="true" />
       </button>
     </div>
   );

@@ -7,6 +7,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { CheckCircle, Info, X, XCircle } from "@phosphor-icons/react";
 
 // ------------------------------------------------------------------
 // Sistema de feedback global: notificações (toasts) e confirmação.
@@ -53,22 +54,9 @@ export function useConfirm(): ConfirmFn {
 }
 
 const ICONES: Record<TipoToast, ReactNode> = {
-  sucesso: (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M20 6 9 17l-5-5" />
-    </svg>
-  ),
-  erro: (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M18 6 6 18M6 6l12 12" />
-    </svg>
-  ),
-  info: (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-      <circle cx="12" cy="12" r="9" />
-      <path d="M12 8h.01M11 12h1v4h1" />
-    </svg>
-  ),
+  sucesso: <CheckCircle size={20} weight="fill" aria-hidden="true" />,
+  erro: <XCircle size={20} weight="fill" aria-hidden="true" />,
+  info: <Info size={20} weight="fill" aria-hidden="true" />,
 };
 
 export function FeedbackProvider({ children }: { children: ReactNode }) {
@@ -97,7 +85,6 @@ export function FeedbackProvider({ children }: { children: ReactNode }) {
     [push]
   );
 
-  // Confirmação: guarda as opções e a função de resolução da Promise.
   const [confirmState, setConfirmState] = useState<{
     opts: ConfirmOpts;
     resolve: (v: boolean) => void;
@@ -127,11 +114,9 @@ export function FeedbackProvider({ children }: { children: ReactNode }) {
                 type="button"
                 className="toast-fechar"
                 onClick={() => remover(t.id)}
-                aria-label="Fechar"
+                aria-label="Fechar notificação"
               >
-                <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M18 6 6 18M6 6l12 12" />
-                </svg>
+                <X size={14} weight="bold" aria-hidden="true" />
               </button>
             </div>
           ))}

@@ -4,6 +4,13 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f6f8fb" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    />
     <title>ControleVirtual</title>
     <script>
       // Aplica o tema salvo (ou o do sistema) antes de renderizar, evitando
@@ -17,6 +24,10 @@
               : "claro";
           }
           document.documentElement.dataset.tema = t;
+          var metaTheme = document.querySelector('meta[name="theme-color"]');
+          if (metaTheme) {
+            metaTheme.setAttribute("content", t === "escuro" ? "#090d16" : "#f6f8fb");
+          }
 
           // Aplica a cor de destaque salva (mesma lógica de aplicarCor),
           // evitando o "flash" da cor padrão ao carregar.
@@ -24,8 +35,8 @@
           if (cor) {
             var s = document.documentElement.style;
             s.setProperty("--azul", cor);
-            s.setProperty("--azul-escuro", "color-mix(in srgb, " + cor + " 78%, var(--text))");
-            s.setProperty("--azul-suave", "color-mix(in srgb, " + cor + " 14%, var(--surface))");
+            s.setProperty("--azul-escuro", "color-mix(in srgb, " + cor + " 82%, var(--text))");
+            s.setProperty("--azul-suave", "color-mix(in srgb, " + cor + " 12%, var(--surface))");
           }
           var nome = localStorage.getItem("config_nome");
           if (nome) document.title = nome;

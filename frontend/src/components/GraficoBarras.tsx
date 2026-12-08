@@ -23,7 +23,7 @@ interface Props {
   mostrarValorNoTopo?: boolean;
 }
 
-const COR_PADRAO = "#2f6bff"; // --azul
+const COR_PADRAO = "var(--azul)";
 
 function brl(valor: number): string {
   return (valor || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
@@ -73,24 +73,24 @@ export default function GraficoBarras({
     <div className="grafico-linha">
       <ResponsiveContainer width="100%" height={altura}>
         <BarChart data={dados} margin={{ top: 20, right: 12, bottom: 4, left: 4 }}>
-          <CartesianGrid strokeDasharray="3 4" stroke="#e7eaf0" vertical={false} />
+          <CartesianGrid strokeDasharray="3 4" stroke="var(--border)" vertical={false} />
           <XAxis
             dataKey="rotulo"
             interval="preserveStartEnd"
             minTickGap={4}
-            tick={{ fontSize: 12, fill: "#6b7684" }}
+            tick={{ fontSize: 12, fill: "var(--text-subtle)" }}
             tickLine={false}
-            axisLine={{ stroke: "#e7eaf0" }}
+            axisLine={{ stroke: "var(--border)" }}
           />
           <YAxis
             tickFormatter={brlEixo}
-            tick={{ fontSize: 12, fill: "#6b7684" }}
+            tick={{ fontSize: 12, fill: "var(--text-subtle)" }}
             tickLine={false}
             axisLine={false}
             width={72}
           />
-          <Tooltip content={<ConteudoTooltip />} cursor={{ fill: "rgba(47,107,255,0.06)" }} />
-          <Bar dataKey="valor" name="Faturamento" fill={cor} radius={[4, 4, 0, 0]}>
+          <Tooltip content={<ConteudoTooltip />} cursor={{ fill: "var(--azul-suave)" }} />
+          <Bar dataKey="valor" name="Faturamento" fill={cor} radius={[6, 6, 0, 0]}>
             {mostrarValorNoTopo && (
               <LabelList
                 dataKey="valor"

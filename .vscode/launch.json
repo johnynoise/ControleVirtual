@@ -9,6 +9,8 @@
       "args": [
         "app.main:app",
         "--reload",
+        "--reload-dir",
+        "app",
         "--host",
         "0.0.0.0",
         "--port",
@@ -16,6 +18,10 @@
       ],
       "cwd": "${workspaceFolder}/backend",
       "python": "${workspaceFolder}/backend/venv/Scripts/python.exe",
+      "env": {
+        "PYTHONUNBUFFERED": "1"
+      },
+      "subProcess": true,
       "jinja": true,
       "justMyCode": false,
       "console": "integratedTerminal"
@@ -25,7 +31,8 @@
       "type": "chrome",
       "request": "launch",
       "url": "http://localhost:5173",
-      "webRoot": "${workspaceFolder}/frontend/src",
+      "webRoot": "${workspaceFolder}/frontend",
+      "sourceMaps": true,
       "preLaunchTask": "frontend: dev server"
     }
   ],

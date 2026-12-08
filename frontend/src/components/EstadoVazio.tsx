@@ -1,26 +1,12 @@
 import { type ReactNode } from "react";
 import { Link } from "react-router-dom";
+import { CheckCircle, Package } from "@phosphor-icons/react";
 
 interface Acao {
   rotulo: string;
   onClick?: () => void;
   to?: string;
 }
-
-// Ícone padrão (caixa vazia) quando a tela não passa um específico.
-const ICONE_PADRAO = (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M3 8l2-4h14l2 4" />
-    <path d="M3 8h18v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z" />
-    <path d="M9 12h6" />
-  </svg>
-);
-
-const ICONE_SUCESSO = (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M20 6 9 17l-5-5" />
-  </svg>
-);
 
 /**
  * Estado vazio reutilizável: ícone + título + descrição + ação opcional.
@@ -39,7 +25,13 @@ export default function EstadoVazio({
   icone?: ReactNode;
   tom?: "neutro" | "sucesso";
 }) {
-  const iconeFinal = icone ?? (tom === "sucesso" ? ICONE_SUCESSO : ICONE_PADRAO);
+  const iconeFinal =
+    icone ??
+    (tom === "sucesso" ? (
+      <CheckCircle size={26} weight="duotone" aria-hidden="true" />
+    ) : (
+      <Package size={26} weight="duotone" aria-hidden="true" />
+    ));
 
   return (
     <div className="estado-vazio">
